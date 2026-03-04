@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolling Giant — 3D Ball Game</title>
+    <meta name="description"
+        content="A 3D rolling ball game where you grow by rolling, crushing obstacles in your path as you become unstoppable.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+        <div class="hud-item" id="hudSize">
+            <span class="hud-label">SIZE</span>
+            <span class="hud-value" id="sizeValue">1.0x</span>
+        </div>
+        <div class="hud-item" id="hudDistance">
+            <span class="hud-label">DISTANCE</span>
+            <span class="hud-value" id="distanceValue">0 m</span>
+        </div>
+        <div class="hud-item" id="hudCrushed">
+            <span class="hud-label">CRUSHED</span>
+            <span class="hud-value" id="crushedValue">0</span>
+        </div>
+        <div class="hud-item hidden" id="hudVoice">
+            <span class="hud-label">SUARA</span>
+            <span class="hud-value" id="voiceCommandValue">Mendengarkan...</span>
+        </div>
+    </div>
+
+    <!-- Controls hint -->
+    <div id="controlsHint">
+        <div class="key-row"><span class="key">W</span></div>
+        <div class="key-row"><span class="key">A</span><span class="key">S</span><span class="key">D</span></div>
+        <div class="hint-text">MOVE</div>
+    </div>
+
+    <!-- Title screen -->
+    <div id="titleScreen">
+        <h1>ROLLING GIANT</h1>
+        <p>Roll, grow, and crush everything in your path</p>
+        <div class="control-select">
+            <p>Pilih mode kontrol / Choose control mode:</p>
+            <div class="btn-group">
+                <button id="startBtnKeyboard" class="start-btn">KEYBOARD (WASD)</button>
+                <button id="startBtnVoice" class="start-btn">VOICE (SUARA)</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+        import * as CANNON from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js';
+        window.THREE = THREE;
+        window.CANNON = CANNON;
+        // Load game script after libs are ready
+        const s = document.createElement('script');
+        s.src = 'game.js';
+        document.body.appendChild(s);
+    </script>
+</body>
+
+</html>
